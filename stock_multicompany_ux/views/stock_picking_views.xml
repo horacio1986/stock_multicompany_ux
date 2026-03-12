@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_multisucursal" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.multisucursal</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="inside">
+                <field name="company_ids" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//field[@name='location_id']" position="attributes">
+                <attribute name="domain">[]</attribute>
+                <attribute name="context">{'allowed_company_ids': company_ids}</attribute>
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='location_dest_id']" position="attributes">
+                <attribute name="domain">[]</attribute>
+                <attribute name="context">{'allowed_company_ids': company_ids}</attribute>
+                <attribute name="options">{'no_create': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock.stock_picking_type_action" model="ir.actions.act_window">
+        <field name="name">Información General</field>
+        <field name="res_model">stock.picking.type</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="domain">[]</field> <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea un nuevo tipo de operación
+            </p>
+        </field>
+    </record>
+
+    <record id="stock.action_picking_tree_all" model="ir.actions.act_window">
+        <field name="name">Transferencias Totales</field>
+        <field name="res_model">stock.picking</field>
+        <field name="domain">[]</field> <field name="context">{'search_default_confirmed': 1}</field>
+    </record>
+
+</odoo>
